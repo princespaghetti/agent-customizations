@@ -34,7 +34,7 @@ If neither is found, skip bot-side configuration and continue to step 2.
 
 Look for:
 - `.npmrc` or `package.json` with no `pnpm-workspace.yaml` → **npm**
-- `pnpm-workspace.yaml` → **pnpm**
+- `pnpm-workspace.yaml` OR `pnpm-lock.yaml` → **pnpm**
 - `pyproject.toml` with `[tool.uv]` or `uv.toml` → **uv**
 
 If no bot config AND no supported resolver is found, inform the user and exit gracefully.
@@ -64,7 +64,7 @@ For each detected package manager:
 
 **npm:** Add `min-release-age=7` (value in days) to `.npmrc`. Create `.npmrc` if it doesn't exist. Requires npm v11.10.0+.
 
-**pnpm:** Add `minimumReleaseAge: 10080` (value in minutes; 10080 = 7 days) to `pnpm-workspace.yaml`. Requires pnpm v10.16+.
+**pnpm:** Add `minimumReleaseAge: 10080` (value in minutes; 10080 = 7 days) to `pnpm-workspace.yaml`. Requires pnpm v10.16+. **Only do this if `pnpm-workspace.yaml` already exists.** If pnpm was detected via `pnpm-lock.yaml` alone (no `pnpm-workspace.yaml`), skip this and tell the user: "Detected pnpm but skipping resolver-side config — creating `pnpm-workspace.yaml` would activate workspace mode on a non-workspace project. Add `minimumReleaseAge: 10080` to `pnpm-workspace.yaml` manually once you have that file."
 
 **uv:** Add `exclude-newer = "7 days"` under `[tool.uv]` in `pyproject.toml`. Requires uv v0.9.17+.
 

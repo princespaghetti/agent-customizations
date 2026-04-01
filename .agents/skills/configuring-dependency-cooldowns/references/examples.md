@@ -71,42 +71,17 @@ Dependencies in the `exclude` list bypass cooldown and update immediately. The `
 ```json
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
   "minimumReleaseAge": "7 days"
 }
 ```
 
 Source: https://docs.renovatebot.com/key-concepts/minimum-release-age/
 
-### Using best-practices preset (includes 3-day npm default)
-
-```json
-{
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:best-practices"],
-  "minimumReleaseAge": "7 days"
-}
-```
-
-`config:best-practices` includes the `security:minimumReleaseAgeNpm` preset, which sets a 3-day cooldown for npm packages. The global `minimumReleaseAge` here applies to all other ecosystems. To override the npm preset with a consistent global value:
-
-```json
-{
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:best-practices"],
-  "ignorePresets": ["security:minimumReleaseAgeNpm"],
-  "minimumReleaseAge": "14 days"
-}
-```
-
-Source: https://github.com/renovatebot/renovate/discussions/39963
-
 ### With automerge after cooldown passes
 
 ```json
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
   "packageRules": [
     {
       "matchUpdateTypes": ["minor", "patch", "digest"],
